@@ -1,0 +1,1370 @@
+<!-- ... existing code ... -->
+    <!-- Google Fonts: Cormorant Garamond & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        pastry: {
+                            primary: 'var(--p-primary)',
+                            secondary: 'var(--p-secondary)',
+                            surface: 'var(--p-surface)',
+                            accent: 'var(--p-text-accent)',
+                            glow: 'var(--p-glow)',
+                            ink: '#1F1A17',
+                            muted: '#5E534B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Biến CSS mặc định: Tiramisu Ý Cổ Điển */
+        :root {
+            --p-primary: #3E2723;
+            --p-secondary: #6D4C41;
+            --p-surface: #F5EFE6;
+            --p-text-accent: #795548;
+            --p-glow: rgba(200, 169, 126, 0.28);
+            --p-card-bg: #FAF6F0;
+            --p-border: rgba(62, 39, 35, 0.14);
+        }
+
+        /* Chuyển màu mượt mà toàn bộ giao diện theo từng loại bánh */
+        body, header, section, footer, .theme-smooth {
+            transition:
+                background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            background-color: var(--p-surface);
+            color: #1F1A17;
+        }
+
+        /* Bề mặt editorial patisserie tinh tế */
+        .patisserie-paper {
+            background-image:
+                radial-gradient(circle at 12% 16%, var(--p-glow) 0%, transparent 40%),
+                radial-gradient(circle at 88% 84%, var(--p-glow) 0%, transparent 44%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .editorial-shadow {
+            box-shadow: 0 18px 40px -18px rgba(31, 26, 23, 0.14), 0 4px 12px -4px rgba(31, 26, 23, 0.05);
+        }
+
+        .editorial-shadow-lg {
+            box-shadow: 0 28px 60px -22px rgba(31, 26, 23, 0.20), 0 0 0 1px var(--p-border);
+        }
+
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--p-surface);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--p-secondary);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="patisserie-paper min-h-screen antialiased selection:bg-pastry-primary selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. THANH ĐIỀU HƯỚNG & BỘ CHUYỂN NHANH 6 LOẠI BÁNH                      -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-md border-b theme-smooth" style="background-color: color-mix(in srgb, var(--p-surface) 90%, #ffffff 10%); border-color: var(--p-border);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 sm:h-20 gap-4">
+                <!-- Logo Maison Sucré tối giản sang trọng -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-serif font-bold tracking-wider theme-smooth" style="background-color: var(--p-primary);">
+                        MS
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-2xl sm:text-[1.7rem] tracking-tight block leading-none text-pastry-ink">
+                            Maison Sucré
+                        </span>
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] block mt-1 theme-smooth" style="color: var(--p-text-accent);">
+                            Artisan Patisserie
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Điều hướng chính -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-pastry-muted">
+                    <a href="#spotlight" class="hover:text-pastry-ink transition-colors py-2">Trọng Tâm</a>
+                    <a href="#collection" class="hover:text-pastry-ink transition-colors py-2">Bộ Sưu Tập</a>
+                    <a href="#anatomy" class="hover:text-pastry-ink transition-colors py-2">Cấu Tạo & Đồ Uống</a>
+                    <a href="#atelier" class="hover:text-pastry-ink transition-colors py-2">Tiệm Bánh</a>
+                </nav>
+
+                <!-- Nút mở Hộp Bánh -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button onclick="toggleCart(true)" class="theme-smooth inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-white text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 active:scale-[0.99]" style="background-color: var(--p-primary);">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Hộp Bánh</span>
+                        <span id="header-cart-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-white/20 text-white">
+                            0
+                        </span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" aria-label="Mở menu" class="lg:hidden w-10 h-10 rounded-full border flex items-center justify-center text-pastry-ink theme-smooth" style="border-color: var(--p-border); background-color: var(--p-card-bg);">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh chuyển nhanh 6 loại bánh có chấm màu đại diện -->
+            <div class="py-2.5 border-t flex items-center justify-between gap-3 overflow-x-auto theme-smooth" style="border-color: var(--p-border);">
+                <span class="text-[11px] uppercase tracking-[0.14em] font-semibold text-pastry-muted shrink-0 hidden sm:inline">
+                    Chọn loại bánh:
+                </span>
+                <div id="quick-pastry-switcher" class="flex items-center gap-2 mx-auto sm:mx-0">
+                    <!-- Render động bằng JavaScript -->
+                </div>
+                <span id="active-theme-tag" class="hidden xl:inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full border theme-smooth" style="border-color: var(--p-border); background-color: var(--p-card-bg); color: var(--p-primary);">
+                    <span class="w-2 h-2 rounded-full theme-smooth" style="background-color: var(--p-primary);"></span>
+                    <span id="active-theme-name">Tiramisu Ý Cổ Điển</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t px-4 py-4 space-y-1.5 text-sm font-medium theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+            <a href="#spotlight" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl hover:bg-black/5">Trọng Tâm Hương Vị</a>
+            <a href="#collection" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl hover:bg-black/5">Bộ Sưu Tập 6 Loại Bánh</a>
+            <a href="#anatomy" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl hover:bg-black/5">Cấu Tạo & Kết Hợp Đồ Uống</a>
+            <a href="#atelier" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl hover:bg-black/5">Tiệm Bánh & Đặt Lịch</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. KHU VỰC HERO SPOTLIGHT (ẢNH CHỤP ĐỜI THẬT LỚN + THÔNG TIN CHI TIẾT) -->
+    <!-- ===================================================================== -->
+    <section id="spotlight" class="pt-8 pb-16 sm:pt-12 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[2rem] p-5 sm:p-8 lg:p-10 border editorial-shadow-lg theme-smooth relative overflow-hidden" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    
+                    <!-- Cột trái: Ảnh chụp bánh ngọt đời thật kích thước lớn, sắc nét -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                            <img id="hero-pastry-img" src="" alt="Ảnh bánh ngọt đời thật" class="w-full h-full object-cover object-center transition-opacity duration-300" onload="this.style.opacity='1'" onerror="handleImageFallback(this, 'hero')">
+                            <div id="hero-img-fallback" class="hidden absolute inset-0 flex-col justify-between p-6 text-white" style="background: linear-gradient(155deg, var(--p-primary), var(--p-secondary));">
+                                <span class="text-[11px] uppercase tracking-[0.2em] opacity-85">Ảnh Patisserie Thực Tế</span>
+                                <div>
+                                    <div id="hero-fallback-title" class="font-serif text-3xl font-bold leading-tight">Tiramisu Ý Cổ Điển</div>
+                                    <p id="hero-fallback-sub" class="text-xs opacity-90 mt-2 leading-relaxed">Cà phê Espresso rang mộc • Kem Mascarpone • Cacao nguyên chất</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chú thích bức ảnh đời thật & bộ chuyển nhanh 4 mã màu -->
+                        <div class="flex items-center justify-between text-xs text-pastry-muted px-1">
+                            <span id="hero-photo-caption">Chụp thực tế tại quầy bánh sáng nay</span>
+                            <span id="hero-origin-badge" class="font-semibold theme-smooth" style="color: var(--p-text-accent);">Treviso, Ý</span>
+                        </div>
+                    </div>
+
+                    <!-- Cột phải: Thông tin hương vị, bảng 4 mã màu HEX, lớp bánh, đồ uống, hộp & số lượng -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider text-white theme-smooth" style="background-color: var(--p-primary);">
+                                    Đang xem: <span id="hero-pastry-short">Tiramisu Ý</span>
+                                </span>
+                                <span id="hero-subtitle-note" class="text-xs font-medium theme-smooth" style="color: var(--p-text-accent);">
+                                    Cà phê Espresso rang mộc • Kem Mascarpone • Cacao nguyên chất
+                                </span>
+                            </div>
+
+                            <h1 id="hero-title" class="font-serif font-bold text-3xl sm:text-5xl leading-[1.12] text-pastry-ink">
+                                Tiramisu Ý Cổ Điển
+                            </h1>
+                        </div>
+
+                        <p id="hero-desc" class="text-sm sm:text-base text-pastry-muted leading-relaxed">
+                            Bánh Savoiardi thấm đẫm shot Espresso rang đậm, xen kẽ lớp kem trứng Mascarpone đánh bông mượt mà và phủ lớp bột cacao đắng nhẹ ở bề mặt.
+                        </p>
+
+                        <!-- Bảng 4 mã màu đặc trưng của bánh (bấm để copy mã HEX) -->
+                        <div class="p-4 rounded-2xl border theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs uppercase tracking-[0.12em] font-semibold text-pastry-ink">
+                                    Bảng 4 mã màu đặc trưng của bánh
+                                </span>
+                                <span class="text-[11px] text-pastry-muted">Bấm vào ô để sao chép HEX</span>
+                            </div>
+                            <div id="hero-palette-swatches" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <!-- Render 4 swatch HEX bằng JS -->
+                            </div>
+                        </div>
+
+                        <!-- Cấu trúc các lớp bánh từ trên xuống dưới & Gợi ý đồ uống đi kèm -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Cấu trúc từ trên xuống dưới -->
+                            <div class="p-4 rounded-2xl border theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                                <div class="text-xs uppercase tracking-[0.12em] font-semibold text-pastry-ink mb-2.5">
+                                    Các lớp bánh (từ trên xuống)
+                                </div>
+                                <ol id="spotlight-layers-list" class="space-y-2 text-xs sm:text-sm text-pastry-muted">
+                                    <!-- Render động bằng JS -->
+                                </ol>
+                            </div>
+
+                            <!-- Gợi ý đồ uống đi kèm -->
+                            <div class="p-4 rounded-2xl border theme-smooth flex flex-col justify-between" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                                <div>
+                                    <div class="text-xs uppercase tracking-[0.12em] font-semibold text-pastry-ink mb-2.5">
+                                        Gợi ý đồ uống đi kèm
+                                    </div>
+                                    <div id="spotlight-pairing-list" class="space-y-2.5 text-xs sm:text-sm">
+                                        <!-- Render động bằng JS -->
+                                    </div>
+                                </div>
+                                <a href="#anatomy" class="inline-flex items-center gap-1.5 text-xs font-semibold mt-3 pt-2.5 border-t theme-smooth" style="color: var(--p-primary); border-color: var(--p-border);">
+                                    <span>Xem giải phẫu chi tiết bên dưới</span>
+                                    <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Chọn quy cách hộp, số lượng, giá & nút Thêm vào hộp bánh -->
+                        <div class="p-4 sm:p-5 rounded-2xl border space-y-4 theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                                <!-- Chọn quy cách hộp -->
+                                <div class="sm:col-span-7">
+                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-pastry-muted mb-2">
+                                        Chọn quy cách hộp
+                                    </label>
+                                    <div id="spotlight-box-options" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                        <button type="button" data-box="single" onclick="selectBoxSize('single')" class="box-size-btn px-2 py-2 rounded-xl text-xs font-semibold border text-center theme-smooth">Phần lẻ</button>
+                                        <button type="button" data-box="box2" onclick="selectBoxSize('box2')" class="box-size-btn px-2 py-2 rounded-xl text-xs font-semibold border text-center theme-smooth">Hộp 2 (+10k)</button>
+                                        <button type="button" data-box="box4" onclick="selectBoxSize('box4')" class="box-size-btn px-2 py-2 rounded-xl text-xs font-semibold border text-center theme-smooth">Hộp 4 (+15k)</button>
+                                        <button type="button" data-box="box6" onclick="selectBoxSize('box6')" class="box-size-btn px-2 py-2 rounded-xl text-xs font-semibold border text-center theme-smooth">Hộp 6 (+20k)</button>
+                                    </div>
+                                </div>
+
+                                <!-- Chọn số lượng -->
+                                <div class="sm:col-span-5">
+                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-pastry-muted mb-2">
+                                        Số lượng phần bánh
+                                    </label>
+                                    <div class="inline-flex items-center justify-between w-full sm:w-auto rounded-xl border p-1 theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                                        <button type="button" onclick="changeSpotlightQty(-1)" class="w-9 h-8 rounded-lg font-bold text-sm hover:bg-black/5 flex items-center justify-center">
+                                            −
+                                        </button>
+                                        <span id="spotlight-qty-value" class="px-4 font-semibold text-sm text-pastry-ink">1</span>
+                                        <button type="button" onclick="changeSpotlightQty(1)" class="w-9 h-8 rounded-lg font-bold text-sm hover:bg-black/5 flex items-center justify-center">
+                                            +
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t theme-smooth" style="border-color: var(--p-border);">
+                                <div>
+                                    <span class="text-xs text-pastry-muted block">Tạm tính cho lựa chọn này</span>
+                                    <span id="hero-price" class="font-serif font-bold text-2xl sm:text-3xl text-pastry-ink">78.000₫</span>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <button type="button" onclick="cycleNextPastry()" class="theme-smooth px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold hover:bg-black/5 flex items-center gap-2" style="border-color: var(--p-border); background-color: var(--p-card-bg); color: var(--p-ink);">
+                                        <span>Đổi vị kế tiếp</span>
+                                        <i class="fa-solid fa-arrow-right-long text-xs"></i>
+                                    </button>
+                                    <button type="button" onclick="addActivePastryToCart()" class="theme-smooth px-6 py-3 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 active:scale-[0.99] flex items-center gap-2" style="background-color: var(--p-primary);">
+                                        <i class="fa-solid fa-plus"></i>
+                                        <span>Thêm vào hộp bánh</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. BỘ SƯU TẬP 6 LOẠI BÁNH (ẢNH CHỤP ĐỜI THẬT)                        -->
+    <!-- ===================================================================== -->
+    <section id="collection" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div class="max-w-2xl">
+                    <span class="text-xs uppercase tracking-[0.18em] font-semibold block mb-2 theme-smooth" style="color: var(--p-text-accent);">
+                        Bộ Sưu Tập Patisserie
+                    </span>
+                    <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[2.65rem] text-pastry-ink">
+                        Sáu Loại Bánh Ngọt Thủ Công
+                    </h2>
+                </div>
+                <p class="text-xs sm:text-sm text-pastry-muted max-w-md">
+                    Bấm vào thẻ bánh bất kỳ để đổi toàn bộ tông màu trang web và đưa bánh lên khu vực Spotlight ngay lập tức.
+                </p>
+            </div>
+
+            <div id="pastry-collection-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                <!-- Render 6 thẻ bánh bằng JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. CẤU TẠO CHI TIẾT, BẢNG MÀU HEX & GỢI Ý ĐỒ UỐNG (ANATOMY)           -->
+    <!-- ===================================================================== -->
+    <section id="anatomy" class="py-16 sm:py-24 border-y theme-smooth" style="background-color: color-mix(in srgb, var(--p-card-bg) 82%, transparent); border-color: var(--p-border);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs uppercase tracking-[0.18em] font-semibold block mb-2 theme-smooth" style="color: var(--p-text-accent);">
+                    Giải Phẫu Hương Vị
+                </span>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl text-pastry-ink mb-2">
+                    Cấu Trúc Tầng Bánh & Kết Hợp Thức Uống
+                </h2>
+                <p class="text-sm sm:text-base text-pastry-muted">
+                    Chi tiết từng lớp kết cấu, mã màu thực tế và gợi ý đồ uống pha chế đồng điệu cho <strong id="anatomy-pastry-name" class="text-pastry-ink">Tiramisu Ý Cổ Điển</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Các lớp bánh từ trên xuống dưới -->
+                <div class="lg:col-span-6 rounded-3xl p-6 sm:p-8 border editorial-shadow theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-serif font-bold text-xl sm:text-2xl text-pastry-ink">
+                            Các Lớp Bánh (Từ Trên Xuống Dưới)
+                        </h3>
+                        <span class="text-xs text-pastry-muted">01 → 04</span>
+                    </div>
+                    <div id="anatomy-layers-list" class="space-y-3">
+                        <!-- Render động bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Bảng 4 mã màu HEX & Gợi ý đồ uống -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="rounded-3xl p-6 sm:p-8 border editorial-shadow theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-serif font-bold text-xl text-pastry-ink">
+                                Bảng Màu Đặc Trưng (Nhấn Copy HEX)
+                            </h3>
+                            <span class="text-xs text-pastry-muted">4 sắc độ</span>
+                        </div>
+                        <div id="anatomy-hex-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- Render 4 swatch HEX bằng JS -->
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl p-6 sm:p-8 border editorial-shadow theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                        <h3 class="font-serif font-bold text-xl text-pastry-ink mb-4">
+                            Gợi Ý Đồ Uống Đi Kèm
+                        </h3>
+                        <div id="pairing-drinks-list" class="space-y-3">
+                            <!-- Render gợi ý đồ uống bằng JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. TIỆM BÁNH & ĐẶT LỊCH NHẬN BÁNH TRONG NGÀY (ATELIER)               -->
+    <!-- ===================================================================== -->
+    <section id="atelier" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[2rem] p-6 sm:p-10 lg:p-12 border editorial-shadow theme-smooth grid grid-cols-1 lg:grid-cols-12 gap-10 items-center" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                
+                <div class="lg:col-span-6 space-y-5">
+                    <span class="text-xs uppercase tracking-[0.18em] font-semibold block theme-smooth" style="color: var(--p-text-accent);">
+                        Không Gian Tiệm Bánh
+                    </span>
+                    <h2 class="font-serif font-bold text-3xl sm:text-4xl text-pastry-ink">
+                        Chế Tác Thủ Công Mỗi Buổi Sáng
+                    </h2>
+                    <p class="text-sm sm:text-base text-pastry-muted leading-relaxed">
+                        Mỗi mẻ bánh tại Maison Sucré được hoàn thiện thủ công với bơ lạt, kem tươi, trái cây và trà nguyên chất để giữ trọn độ tươi mới khi tới tay bạn.
+                    </p>
+
+                    <div class="space-y-3.5 pt-2 text-sm">
+                        <div class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-location-dot mt-1 theme-smooth" style="color: var(--p-primary);"></i>
+                            <div>
+                                <span class="font-semibold text-pastry-ink block">Địa chỉ tiệm bánh</span>
+                                <span class="text-pastry-muted">24 Tràng Tiền, Hoàn Kiếm, Hà Nội • 42 Xuân Thủy, Thảo Điền, TP.HCM</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-clock mt-1 theme-smooth" style="color: var(--p-primary);"></i>
+                            <div>
+                                <span class="font-semibold text-pastry-ink block">Giờ mở cửa</span>
+                                <span class="text-pastry-muted">08:00 – 21:30 hằng ngày</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-phone mt-1 theme-smooth" style="color: var(--p-primary);"></i>
+                            <div>
+                                <span class="font-semibold text-pastry-ink block">Hotline đặt hộp quà</span>
+                                <span class="text-pastry-muted">024 3936 8822 • datbanh@maisonsucre.vn</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form giữ bánh theo khung giờ -->
+                <div class="lg:col-span-6 rounded-3xl p-6 sm:p-8 border theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                    <h3 class="font-serif font-bold text-2xl text-pastry-ink mb-1.5">
+                        Đặt Giữ Bánh Theo Khung Giờ
+                    </h3>
+                    <p class="text-xs sm:text-sm text-pastry-muted mb-5">
+                        Đăng ký giữ bánh trước để tiệm chuẩn bị đúng loại và số lượng bạn mong muốn.
+                    </p>
+
+                    <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-pastry-muted mb-1.5">Họ và tên</label>
+                                <input type="text" id="inq-name" required placeholder="Lan Phương" class="w-full px-4 py-3 rounded-xl border text-sm font-medium outline-none theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-pastry-muted mb-1.5">Số điện thoại</label>
+                                <input type="tel" id="inq-phone" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-xl border text-sm font-medium outline-none theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-pastry-muted mb-1.5">Loại bánh</label>
+                                <select id="inq-pastry" class="w-full px-4 py-3 rounded-xl border text-sm font-medium outline-none theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                                    <option value="Tiramisu Ý Cổ Điển">Tiramisu Ý Cổ Điển</option>
+                                    <option value="Matcha Uji Nhật Bản">Matcha Uji Nhật Bản</option>
+                                    <option value="Tart Chanh Dây & Meringue">Tart Chanh Dây & Meringue</option>
+                                    <option value="Opera & Sô-cô-la Đen 70%">Opera & Sô-cô-la Đen 70%</option>
+                                    <option value="Mille-Feuille Dâu Tây & Vani">Mille-Feuille Dâu Tây & Vani</option>
+                                    <option value="Bánh Cuộn Trà Bá Tước (Earl Grey)">Bánh Cuộn Trà Bá Tước (Earl Grey)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-pastry-muted mb-1.5">Khung giờ nhận</label>
+                                <select id="inq-slot" class="w-full px-4 py-3 rounded-xl border text-sm font-medium outline-none theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                                    <option value="09:00 – 11:30 (Sáng)">09:00 – 11:30 (Sáng)</option>
+                                    <option value="13:30 – 16:00 (Trà chiều)">13:30 – 16:00 (Trà chiều)</option>
+                                    <option value="16:00 – 18:30 (Chiều muộn)">16:00 – 18:30 (Chiều muộn)</option>
+                                    <option value="18:30 – 21:00 (Buổi tối)">18:30 – 21:00 (Buổi tối)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-pastry-muted mb-1.5">Lời nhắn thêm</label>
+                            <textarea id="inq-note" rows="2" placeholder="Ví dụ: Đóng gói hộp 4 bánh, ghi thiệp chúc mừng..." class="w-full px-4 py-2.5 rounded-xl border text-sm font-medium outline-none theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:opacity-95 active:scale-[0.99] theme-smooth" style="background-color: var(--p-primary);">
+                            Gửi Yêu Cầu Giữ Bánh
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER GỌN GÀNG                                                        -->
+    <!-- ===================================================================== -->
+    <footer class="border-t py-8 text-xs sm:text-sm text-pastry-muted theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-serif font-bold text-base text-pastry-ink">
+                Maison Sucré
+            </div>
+            <div>
+                Patisserie thủ công • Bảng màu chuyển động theo từng loại bánh
+            </div>
+            <div>
+                © 2026 Maison Sucré Patisserie
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 6. NGĂN KÉO HỘP BÁNH TRƯỢT TỪ BÊN PHẢI & MODAL ĐẶT HÀNG               -->
+    <!-- ===================================================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/45 backdrop-blur-[2px] z-50 hidden"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+        <!-- Header Hộp Bánh -->
+        <div class="p-5 sm:p-6 border-b flex items-center justify-between theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+            <div>
+                <h3 class="font-serif font-bold text-xl text-pastry-ink">Hộp Bánh Của Bạn</h3>
+                <p id="cart-summary-sub" class="text-xs text-pastry-muted mt-0.5">0 phần bánh được chọn</p>
+            </div>
+            <button onclick="toggleCart(false)" aria-label="Đóng hộp bánh" class="w-9 h-9 rounded-full border flex items-center justify-center text-pastry-ink hover:bg-black/5" style="border-color: var(--p-border);">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Quy cách hộp & Thời gian nhận/giao trong ngày -->
+        <div class="px-5 sm:px-6 py-3.5 border-b space-y-3 theme-smooth" style="background-color: color-mix(in srgb, var(--p-glow) 45%, var(--p-surface)); border-color: var(--p-border);">
+            <div>
+                <label class="block text-[11px] uppercase tracking-wider font-semibold text-pastry-muted mb-1.5">
+                    Quy cách hộp bánh
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                    <button type="button" data-box="single" onclick="selectBoxSize('single')" class="box-size-btn px-2 py-1.5 rounded-lg text-xs font-semibold border text-center theme-smooth">Phần lẻ</button>
+                    <button type="button" data-box="box2" onclick="selectBoxSize('box2')" class="box-size-btn px-2 py-1.5 rounded-lg text-xs font-semibold border text-center theme-smooth">Hộp 2 (+10k)</button>
+                    <button type="button" data-box="box4" onclick="selectBoxSize('box4')" class="box-size-btn px-2 py-1.5 rounded-lg text-xs font-semibold border text-center theme-smooth">Hộp 4 (+15k)</button>
+                    <button type="button" data-box="box6" onclick="selectBoxSize('box6')" class="box-size-btn px-2 py-1.5 rounded-lg text-xs font-semibold border text-center theme-smooth">Hộp 6 (+20k)</button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[11px] uppercase tracking-wider font-semibold text-pastry-muted mb-1.5">
+                    Thời gian nhận / giao trong ngày
+                </label>
+                <select id="cart-pickup-slot" class="w-full px-3 py-2 rounded-xl border text-xs sm:text-sm font-medium outline-none theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                    <option value="Giao nhanh trong 45 phút hôm nay">Giao nhanh trong 45 phút hôm nay</option>
+                    <option value="Nhận tại quầy 10:00 – 12:00 hôm nay">Nhận tại quầy 10:00 – 12:00 hôm nay</option>
+                    <option value="Nhận tại quầy 14:00 – 17:00 hôm nay">Nhận tại quầy 14:00 – 17:00 hôm nay</option>
+                    <option value="Giao hoặc nhận 18:00 – 20:30 hôm nay">Giao hoặc nhận 18:00 – 20:30 hôm nay</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Danh sách bánh đã chọn kèm ảnh chụp thật -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-3.5">
+            <!-- Render động bằng JS -->
+        </div>
+
+        <!-- Ghi chú, tổng kết & nút đặt hàng -->
+        <div class="p-5 sm:p-6 border-t space-y-4 theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+            <div>
+                <label class="block text-xs font-semibold text-pastry-muted mb-1">Ghi chú cho tiệm bánh</label>
+                <input type="text" id="cart-note-input" placeholder="Ví dụ: Ít ngọt, kèm nến hoặc thiệp viết tay..." class="w-full px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm outline-none theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+            </div>
+
+            <div class="space-y-1.5 text-xs sm:text-sm">
+                <div class="flex justify-between text-pastry-muted">
+                    <span>Tiền bánh:</span>
+                    <span id="cart-items-subtotal" class="font-medium text-pastry-ink">0₫</span>
+                </div>
+                <div class="flex justify-between text-pastry-muted">
+                    <span>Phí hộp quà giữ lạnh:</span>
+                    <span id="cart-box-fee" class="font-medium text-pastry-ink">0₫</span>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t text-base theme-smooth" style="border-color: var(--p-border);">
+                    <span class="font-semibold text-pastry-ink">Tổng cộng:</span>
+                    <span id="cart-grand-total" class="font-serif font-bold text-2xl theme-smooth" style="color: var(--p-primary);">0₫</span>
+                </div>
+            </div>
+
+            <button id="cart-checkout-btn" onclick="openOrderModal()" disabled class="w-full py-3.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:opacity-95 disabled:opacity-40 disabled:cursor-not-allowed theme-smooth" style="background-color: var(--p-primary);">
+                Đặt Hộp Bánh Ngay
+            </button>
+        </div>
+    </aside>
+
+    <!-- Modal Đặt Hàng & Mã Xác Nhận Đơn Hàng -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-[2px]">
+        <div class="rounded-3xl max-w-md w-full p-6 sm:p-8 border editorial-shadow-lg theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+            <div id="order-form-view">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-serif font-bold text-2xl text-pastry-ink">Xác Nhận Thông Tin</h3>
+                    <button onclick="closeOrderModal()" aria-label="Đóng" class="w-8 h-8 rounded-full border flex items-center justify-center text-pastry-ink" style="border-color: var(--p-border);">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+                <form onsubmit="submitPastryOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-pastry-muted mb-1">Họ và tên người nhận *</label>
+                        <input type="text" id="ord-name" required placeholder="Minh Thư" class="w-full px-4 py-2.5 rounded-xl border text-sm outline-none theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-pastry-muted mb-1">Số điện thoại *</label>
+                        <input type="tel" id="ord-phone" required placeholder="0987 654 321" class="w-full px-4 py-2.5 rounded-xl border text-sm outline-none theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-pastry-muted mb-1">Địa chỉ giao hoặc chi nhánh nhận *</label>
+                        <input type="text" id="ord-address" required placeholder="24 Tràng Tiền, Hoàn Kiếm" class="w-full px-4 py-2.5 rounded-xl border text-sm outline-none theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                    </div>
+                    <div class="p-3.5 rounded-xl border flex justify-between items-center theme-smooth" style="background-color: var(--p-surface); border-color: var(--p-border);">
+                        <span class="text-xs font-semibold text-pastry-muted">Tổng thanh toán:</span>
+                        <span id="ord-total-display" class="font-serif font-bold text-xl theme-smooth" style="color: var(--p-primary);">0₫</span>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:opacity-95 theme-smooth" style="background-color: var(--p-primary);">
+                        Hoàn Tất Đặt Hàng
+                    </button>
+                </form>
+            </div>
+
+            <div id="order-success-view" class="hidden text-center py-3">
+                <div class="w-14 h-14 rounded-full mx-auto flex items-center justify-center text-white text-2xl mb-4 theme-smooth" style="background-color: var(--p-primary);">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <span class="text-xs uppercase tracking-widest font-semibold text-pastry-muted">Mã xác nhận đơn hàng</span>
+                <div id="confirmed-order-code" class="font-serif font-bold text-3xl text-pastry-ink mt-1 mb-2">MS1024</div>
+                <p id="confirmed-order-desc" class="text-xs sm:text-sm text-pastry-muted leading-relaxed mb-6">
+                    Maison Sucré đã ghi nhận đơn đặt bánh của bạn.
+                </p>
+                <button onclick="closeOrderModal()" class="w-full py-3 rounded-xl text-white text-sm font-semibold theme-smooth" style="background-color: var(--p-primary);">
+                    Hoàn Tất
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo nổi góc dưới (Toast) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 7. JAVASCRIPT QUẢN LÝ BẢNG MÀU ĐỘNG, ẢNH ĐỜI THẬT & HỘP BÁNH          -->
+    <!-- ===================================================================== -->
+    <script>
+        // Dữ liệu 6 loại bánh ngọt đời thật kèm bảng màu tự nhiên & ảnh dự phòng thông minh
+        const PASTRIES = [
+            {
+                id: 'tiramisu',
+                name: 'Tiramisu Ý Cổ Điển',
+                shortName: 'Tiramisu Ý',
+                origin: 'Treviso, Ý',
+                photoCaption: 'Ảnh thực tế: Tiramisu rắc cacao nguyên chất & kem mascarpone',
+                tagline: 'Cà phê Espresso rang mộc • Kem Mascarpone • Cacao nguyên chất',
+                price: 78000,
+                image: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80',
+                notes: {
+                    top: 'Espresso rang đậm',
+                    mid: 'Kem Mascarpone sánh mịn',
+                    after: 'Cacao đắng thanh kéo dài'
+                },
+                description: 'Bánh Savoiardi thấm đẫm shot Espresso rang đậm, xen kẽ lớp kem trứng Mascarpone đánh bông mượt mà và phủ lớp bột cacao đắng nhẹ trên bề mặt.',
+                theme: {
+                    primary: '#3E2723',
+                    secondary: '#6D4C41',
+                    surface: '#F5EFE6',
+                    textAccent: '#795548',
+                    glow: 'rgba(200, 169, 126, 0.28)',
+                    cardBg: '#FAF6F0',
+                    border: 'rgba(62, 39, 35, 0.14)'
+                },
+                palette: [
+                    { label: 'Cacao rang', hex: '#3E2723' },
+                    { label: 'Espresso nâu', hex: '#6D4C41' },
+                    { label: 'Mascarpone', hex: '#F5EFE6' },
+                    { label: 'Vàng đồng', hex: '#C8A97E' }
+                ],
+                layers: [
+                    { name: 'Lớp bột cacao nguyên chất rây mịn', detail: 'Tạo mùi thơm rang đậm và vị đắng nhẹ mở đầu', color: '#3E2723' },
+                    { name: 'Kem trứng Mascarpone đánh bông', detail: 'Mịn mượt, béo êm, giữ độ xốp nhẹ khi chạm muỗng', color: '#EFE5D5' },
+                    { name: 'Bánh Savoiardi thấm Espresso', detail: 'Hòa quyện vị cà phê rang với cốt bánh mềm ẩm', color: '#6D4C41' },
+                    { name: 'Tầng nền Mascarpone & hương rượu nhẹ', detail: 'Tạo độ tròn vị và cân bằng vị ngọt cuối cùng', color: '#C8A97E' }
+                ],
+                pairings: [
+                    { name: 'Espresso Đôi hoặc Americano Nóng', reason: 'Nâng rõ tầng hương cà phê rang và cân bằng vị béo kem.' },
+                    { name: 'Latte Ít Đường', reason: 'Tạo độ chuyển tiếp êm ái giữa sữa ấm và cacao.' }
+                ]
+            },
+            {
+                id: 'matcha',
+                name: 'Matcha Uji Nhật Bản',
+                shortName: 'Matcha Uji',
+                origin: 'Kyoto, Nhật Bản',
+                photoCaption: 'Ảnh thực tế: Bánh Matcha xanh tự nhiên kết hợp kem tươi & đậu đỏ',
+                tagline: 'Trà xanh Matcha tự nhiên • Kem tươi • Đậu đỏ thanh nhã',
+                price: 82000,
+                image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80',
+                notes: {
+                    top: 'Hương trà xanh Uji tươi',
+                    mid: 'Kem tươi & đậu đỏ bùi nhẹ',
+                    after: 'Chát dịu hậu ngọt thanh'
+                },
+                description: 'Bột Matcha Uji nguyên chất giữ sắc xanh tự nhiên và vị umami thanh nhã, kết hợp cùng lớp kem tươi nhẹ nhàng và nhân đậu đỏ nấu chậm bùi bùi.',
+                theme: {
+                    primary: '#3B5D3B',
+                    secondary: '#6B8E4E',
+                    surface: '#F2F5EE',
+                    textAccent: '#4A6B44',
+                    glow: 'rgba(107, 142, 78, 0.24)',
+                    cardBg: '#F8FAF5',
+                    border: 'rgba(59, 93, 59, 0.15)'
+                },
+                palette: [
+                    { label: 'Matcha Uji', hex: '#3B5D3B' },
+                    { label: 'Lá trà xanh', hex: '#6B8E4E' },
+                    { label: 'Kem sữa ngà', hex: '#F2F5EE' },
+                    { label: 'Đậu đỏ sên', hex: '#7A4942' }
+                ],
+                layers: [
+                    { name: 'Lớp kem ganache Matcha mịn', detail: 'Sắc xanh trà tự nhiên, thơm dịu không gắt đắng', color: '#3B5D3B' },
+                    { name: 'Kem tươi thanh nhẹ', detail: 'Làm dịu vị chát của trà và giữ độ ẩm mượt cho bánh', color: '#E4EDE0' },
+                    { name: 'Nhân đậu đỏ sên thanh nhã', detail: 'Ngọt dịu, bùi bùi, tạo điểm nhấn kết cấu tự nhiên', color: '#7A4942' },
+                    { name: 'Cốt bông lan trà xanh mềm', detail: 'Nướng chín vừa tới giữ độ xốp nhẹ và hương thơm', color: '#6B8E4E' }
+                ],
+                pairings: [
+                    { name: 'Trà Hojicha Rang Nóng', reason: 'Tôn lên tầng hương trà rang và hậu ngọt thanh mát.' },
+                    { name: 'Trà Sen hoặc Trà Xanh Nhạt', reason: 'Giữ trọn nét thanh tao của vị Matcha và đậu đỏ.' }
+                ]
+            },
+            {
+                id: 'lemon-tart',
+                name: 'Tart Chanh Dây & Meringue',
+                shortName: 'Tart Chanh Dây',
+                origin: 'Patisserie Hiện Đại',
+                photoCaption: 'Ảnh thực tế: Tart chanh dây vàng tươi với lớp kem trứng meringue',
+                tagline: 'Vàng chanh dây tươi • Vỏ tart bơ vàng • Kem trứng trắng ngà',
+                price: 74000,
+                image: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://images.unsplash.com/photo-1505253216365-17168a735325?auto=format&fit=crop&w=900&q=80',
+                notes: {
+                    top: 'Hương chanh dây tươi sáng',
+                    mid: 'Curd chua ngọt cân bằng',
+                    after: 'Meringue xốp nhẹ tan êm'
+                },
+                description: 'Vỏ bánh tart nướng bơ vàng giòn rụm ôm trọn phần nhân chanh dây tươi chua thanh sảng khoái, phủ lên trên là lớp kem trứng meringue xốp nhẹ trắng ngà.',
+                theme: {
+                    primary: '#C87510',
+                    secondary: '#E59F24',
+                    surface: '#FDF8EE',
+                    textAccent: '#9E5A08',
+                    glow: 'rgba(229, 159, 36, 0.25)',
+                    cardBg: '#FFFDF7',
+                    border: 'rgba(200, 117, 16, 0.16)'
+                },
+                palette: [
+                    { label: 'Chanh dây tươi', hex: '#C87510' },
+                    { label: 'Vàng chanh ấm', hex: '#E59F24' },
+                    { label: 'Vỏ bơ nướng', hex: '#9C632E' },
+                    { label: 'Meringue ngà', hex: '#FDF8EE' }
+                ],
+                layers: [
+                    { name: 'Lớp kem trứng Meringue trắng ngà', detail: 'Xốp nhẹ, ngọt dịu giúp làm êm vị chua của chanh dây', color: '#F6EBD6' },
+                    { name: 'Nhân chanh dây tươi nấu chậm', detail: 'Chua thanh, thơm nồng hương trái cây nhiệt đới', color: '#E59F24' },
+                    { name: 'Lớp bơ kem mỏng lót nhân', detail: 'Giúp bề mặt nhân mịn màng và cân bằng độ chua', color: '#C87510' },
+                    { name: 'Vỏ tart bơ vàng nướng giòn', detail: 'Giòn thơm bơ lạt, giữ phom bánh sắc nét', color: '#9C632E' }
+                ],
+                pairings: [
+                    { name: 'Trà Oolong Lạnh', reason: 'Làm dịu vị chua sáng và tôn hương thơm chanh dây.' },
+                    { name: 'Trà Thảo Mộc Ấm', reason: 'Nhẹ nhàng, thư thái cùng lớp kem trứng meringue.' }
+                ]
+            },
+            {
+                id: 'opera',
+                name: 'Opera & Sô-cô-la Đen 70%',
+                shortName: 'Opera Sô-cô-la',
+                origin: 'Paris, Pháp',
+                photoCaption: 'Ảnh thực tế: Bánh sô-cô-la đen đậm vị & hạt rang',
+                tagline: 'Sô-cô-la đen đậm • Hạt dẻ rang • Ánh vàng đồng sang trọng',
+                price: 88000,
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80',
+                notes: {
+                    top: 'Ca cao 70% đậm sâu',
+                    mid: 'Ganache & hạt dẻ rang bùi',
+                    after: 'Dư vị sô-cô-la đọng lâu'
+                },
+                description: 'Sự kết hợp giữa sô-cô-la đen 70% đậm đà, hạt dẻ rang bùi thơm và các lớp cốt bánh mỏng mịn, mang lại chiều sâu hương vị sang trọng đặc trưng của dòng bánh Opera.',
+                theme: {
+                    primary: '#231715',
+                    secondary: '#4A2C2A',
+                    surface: '#F4F1EE',
+                    textAccent: '#5C3A36',
+                    glow: 'rgba(184, 134, 75, 0.24)',
+                    cardBg: '#FAF8F6',
+                    border: 'rgba(35, 23, 21, 0.15)'
+                },
+                palette: [
+                    { label: 'Sô-cô-la 70%', hex: '#231715' },
+                    { label: 'Ganache trầm', hex: '#4A2C2A' },
+                    { label: 'Hạt dẻ rang', hex: '#B8864B' },
+                    { label: 'Kem đá sáng', hex: '#F4F1EE' }
+                ],
+                layers: [
+                    { name: 'Lớp phủ sô-cô-la đen & ánh đồng', detail: 'Bề mặt mịn mượt, mở đầu đậm vị ca cao nguyên chất', color: '#231715' },
+                    { name: 'Ganache sô-cô-la đen 70%', detail: 'Đậm đặc, ít ngọt, làm nổi bật hương ca cao tự nhiên', color: '#4A2C2A' },
+                    { name: 'Kem hạt dẻ rang & cốt bánh mỏng', detail: 'Tăng độ bùi béo và kết cấu phân tầng rõ nét', color: '#B8864B' },
+                    { name: 'Đế bánh sô-cô-la vững chắc', detail: 'Giữ trọn phom bánh vuông vức khi thưởng thức', color: '#382422' }
+                ],
+                pairings: [
+                    { name: 'Espresso hoặc Cà Phê Đen', reason: 'Tôn vinh vị đắng thanh và hương rang sâu của sô-cô-la 70%.' },
+                    { name: 'Hồng Trà Không Đường', reason: 'Làm sạch vị giác nhẹ nhàng sau mỗi miếng bánh đậm vị.' }
+                ]
+            },
+            {
+                id: 'mille-feuille',
+                name: 'Mille-Feuille Dâu Tây & Vani',
+                shortName: 'Mille-Feuille Dâu',
+                origin: 'Pháp',
+                photoCaption: 'Ảnh thực tế: Bánh ngàn lớp bơ vàng cùng dâu tây & kem vani',
+                tagline: 'Đỏ dâu chín mọng • Ngàn lớp bơ vàng • Kem vani Madagascar',
+                price: 85000,
+                image: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80',
+                notes: {
+                    top: 'Dâu tây chín đỏ tươi mát',
+                    mid: 'Kem vani Madagascar thơm dịu',
+                    after: 'Ngàn lớp bơ giòn nhẹ'
+                },
+                description: 'Các lớp vỏ ngàn lớp nướng bơ vàng giòn nhẹ xen kẽ kem vani Madagascar thơm ngát và dâu tây chín mọng, tạo nên sự hài hòa giữa vị chua dịu, ngọt thanh và độ giòn xốp.',
+                theme: {
+                    primary: '#9E2A3B',
+                    secondary: '#C95B6B',
+                    surface: '#FAF3EC',
+                    textAccent: '#8C2333',
+                    glow: 'rgba(158, 42, 59, 0.22)',
+                    cardBg: '#FDF9F5',
+                    border: 'rgba(158, 42, 59, 0.15)'
+                },
+                palette: [
+                    { label: 'Dâu chín đỏ', hex: '#9E2A3B' },
+                    { label: 'Sắc dâu hồng', hex: '#C95B6B' },
+                    { label: 'Vani Madagascar', hex: '#FAF3EC' },
+                    { label: 'Bơ ngàn lớp', hex: '#B5895A' }
+                ],
+                layers: [
+                    { name: 'Dâu tây chín mọng & đường caramel nhẹ', detail: 'Tươi mát, chua nhẹ giúp cân bằng độ béo của kem vani', color: '#9E2A3B' },
+                    { name: 'Kem vani Madagascar sánh mịn', detail: 'Thơm dịu hương vani tự nhiên, mịn màng trên đầu lưỡi', color: '#F3E5D4' },
+                    { name: 'Lớp ngàn lớp bơ nướng vàng', detail: 'Tách lớp giòn rụm, mang lại cảm giác thú vị khi cắn', color: '#B5895A' },
+                    { name: 'Đế bánh ngàn lớp & lát dâu', detail: 'Giữ cấu trúc tầng bánh ổn định và hài hòa', color: '#C95B6B' }
+                ],
+                pairings: [
+                    { name: 'Trà Trắng hoặc Trà Ô Long Lạnh', reason: 'Giữ trọn hương vani thanh nhẹ và vị dâu tươi.' },
+                    { name: 'Trà Hibiscus Ít Đường', reason: 'Đồng điệu với sắc đỏ dâu và vị trái cây tươi.' }
+                ]
+            },
+            {
+                id: 'earl-grey',
+                name: 'Bánh Cuộn Trà Bá Tước Earl Grey',
+                shortName: 'Cuộn Earl Grey',
+                origin: 'Anh Quốc & Á Đông',
+                photoCaption: 'Ảnh thực tế: Bánh cuộn kem sữa mềm mịn bên tách trà chiều',
+                tagline: 'Nâu trà bá tước • Kem bergamot thanh mát • Kem sữa',
+                price: 76000,
+                image: 'https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=900&q=80',
+                fallbackImage: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
+                notes: {
+                    top: 'Hương cam Bergamot thanh mát',
+                    mid: 'Kem sữa mềm mịn',
+                    after: 'Trà bá tước dịu nhẹ'
+                },
+                description: 'Cốt bánh cuộn mềm mại ủ hương trà Earl Grey kết hợp lớp kem sữa thanh mát điểm hương cam Bergamot dịu nhẹ, lý tưởng cho những buổi trà chiều thư giãn.',
+                theme: {
+                    primary: '#5C3D2E',
+                    secondary: '#8C624A',
+                    surface: '#F6F1EA',
+                    textAccent: '#4A3124',
+                    glow: 'rgba(140, 98, 74, 0.24)',
+                    cardBg: '#FAF7F2',
+                    border: 'rgba(92, 61, 46, 0.15)'
+                },
+                palette: [
+                    { label: 'Trà bá tước', hex: '#5C3D2E' },
+                    { label: 'Bergamot ấm', hex: '#8C624A' },
+                    { label: 'Kem sữa thanh', hex: '#F6F1EA' },
+                    { label: 'Hạt trà rang', hex: '#A98467' }
+                ],
+                layers: [
+                    { name: 'Lớp phủ kem Bergamot thanh mát', detail: 'Tươi sáng hương cam vỏ xanh, mở đầu nhẹ nhàng', color: '#8C624A' },
+                    { name: 'Nhân kem sữa đánh bông mịn', detail: 'Ít ngọt, mượt mà, ôm trọn từng vòng cuộn của bánh', color: '#EFE7DA' },
+                    { name: 'Cốt bánh cuộn Earl Grey dẻo mềm', detail: 'Thấm hương trà bá tước đặc trưng, mềm ẩm khi cắt', color: '#5C3D2E' },
+                    { name: 'Điểm nhấn lá trà & hương thảo mộc', detail: 'Tăng chiều sâu hương thơm cho phần bánh cuộn', color: '#A98467' }
+                ],
+                pairings: [
+                    { name: 'Trà Earl Grey Nóng', reason: 'Làm nổi bật hương cam Bergamot đặc trưng trong cốt bánh.' },
+                    { name: 'Trà Đen Ít Sữa', reason: 'Tạo độ ấm áp, hài hòa cho buổi thưởng thức chiều.' }
+                ]
+            }
+        ];
+
+        const BOX_FEES = {
+            single: { label: 'Phần lẻ', fee: 0 },
+            box2: { label: 'Hộp 2 (+10k)', fee: 10000 },
+            box4: { label: 'Hộp 4 (+15k)', fee: 15000 },
+            box6: { label: 'Hộp 6 (+20k)', fee: 20000 }
+        };
+
+        let activePastryId = 'tiramisu';
+        let spotlightQty = 1;
+        let selectedBoxSize = 'single';
+        let cart = [];
+
+        function formatVND(amount) {
+            return Math.round(amount).toLocaleString('vi-VN') + '₫';
+        }
+
+        function getActivePastry() {
+            return PASTRIES.find(p => p.id === activePastryId) || PASTRIES[0];
+        }
+
+        // Xử lý dự phòng ảnh đời thật thông minh, không dùng hình hoạt hình
+        function handleImageFallback(imgEl, contextType) {
+            const pastry = getActivePastry();
+            if (!imgEl.dataset.triedFallback && pastry.fallbackImage && imgEl.src !== pastry.fallbackImage) {
+                imgEl.dataset.triedFallback = 'true';
+                imgEl.src = pastry.fallbackImage;
+                return;
+            }
+            imgEl.classList.add('hidden');
+            if (contextType === 'hero') {
+                const fb = document.getElementById('hero-img-fallback');
+                document.getElementById('hero-fallback-title').textContent = pastry.name;
+                document.getElementById('hero-fallback-sub').textContent = pastry.tagline;
+                fb.classList.remove('hidden');
+                fb.classList.add('flex');
+            } else if (imgEl.nextElementSibling) {
+                imgEl.nextElementSibling.classList.remove('hidden');
+                imgEl.nextElementSibling.classList.add('flex');
+            }
+        }
+
+        // Áp dụng bảng màu của loại bánh cho toàn bộ trang web
+        function applyPastryTheme(pastryId, notify = true) {
+            const pastry = PASTRIES.find(p => p.id === pastryId);
+            if (!pastry) return;
+
+            activePastryId = pastry.id;
+            spotlightQty = 1;
+
+            const root = document.documentElement;
+            root.style.setProperty('--p-primary', pastry.theme.primary);
+            root.style.setProperty('--p-secondary', pastry.theme.secondary);
+            root.style.setProperty('--p-surface', pastry.theme.surface);
+            root.style.setProperty('--p-text-accent', pastry.theme.textAccent);
+            root.style.setProperty('--p-glow', pastry.theme.glow);
+            root.style.setProperty('--p-card-bg', pastry.theme.cardBg);
+            root.style.setProperty('--p-border', pastry.theme.border);
+
+            renderQuickSwitcher();
+            renderHeroSpotlight(pastry);
+            renderCollectionGrid();
+            renderAnatomySection(pastry);
+            updateCartUI();
+
+            if (notify) {
+                showToast(`Đã đổi sang ${pastry.name}`);
+            }
+        }
+
+        function cycleNextPastry() {
+            const idx = PASTRIES.findIndex(p => p.id === activePastryId);
+            const nextPastry = PASTRIES[(idx + 1) % PASTRIES.length];
+            applyPastryTheme(nextPastry.id, true);
+        }
+
+        // Render thanh chuyển nhanh 6 loại bánh trên Header
+        function renderQuickSwitcher() {
+            const container = document.getElementById('quick-pastry-switcher');
+            document.getElementById('active-theme-name').textContent = getActivePastry().name;
+
+            container.innerHTML = PASTRIES.map(p => {
+                const isSelected = p.id === activePastryId;
+                return `
+                    <button type="button" onclick="applyPastryTheme('${p.id}', true)" class="theme-smooth inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border shrink-0 ${
+                        isSelected
+                        ? 'text-white font-semibold shadow-sm'
+                        : 'text-pastry-ink hover:bg-black/5'
+                    }" style="
+                        background-color: ${isSelected ? p.theme.primary : 'var(--p-card-bg)'};
+                        border-color: ${isSelected ? p.theme.primary : 'var(--p-border)'};
+                    ">
+                        <span class="w-2.5 h-2.5 rounded-full border border-white/80 shrink-0" style="background-color: ${p.palette[0].hex};"></span>
+                        <span>${p.shortName}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Render khu vực Hero Spotlight
+        function renderHeroSpotlight(pastry) {
+            const imgEl = document.getElementById('hero-pastry-img');
+            const fbEl = document.getElementById('hero-img-fallback');
+            fbEl.classList.add('hidden');
+            fbEl.classList.remove('flex');
+            imgEl.classList.remove('hidden');
+            imgEl.style.opacity = '0.45';
+            delete imgEl.dataset.triedFallback;
+            imgEl.src = pastry.image;
+            imgEl.alt = pastry.name;
+
+            document.getElementById('hero-photo-caption').textContent = pastry.photoCaption;
+            document.getElementById('hero-origin-badge').textContent = pastry.origin;
+            document.getElementById('hero-pastry-short').textContent = pastry.shortName;
+            document.getElementById('hero-subtitle-note').textContent = pastry.tagline;
+            document.getElementById('hero-title').textContent = pastry.name;
+            document.getElementById('hero-desc').textContent = pastry.description;
+
+            // Bảng 4 mã màu đặc trưng của bánh (bấm để copy mã HEX)
+            document.getElementById('hero-palette-swatches').innerHTML = pastry.palette.map(sw => `
+                <button type="button" onclick="copyHex('${sw.hex}')" class="p-2.5 rounded-xl border text-left hover:-translate-y-0.5 transition-transform theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                    <div class="w-full h-7 rounded-lg mb-1.5 border border-black/10" style="background-color: ${sw.hex};"></div>
+                    <div class="text-[11px] font-semibold text-pastry-ink truncate">${sw.label}</div>
+                    <div class="text-[11px] font-mono text-pastry-muted flex items-center justify-between mt-0.5">
+                        <span>${sw.hex}</span>
+                        <i class="fa-regular fa-copy text-[10px]"></i>
+                    </div>
+                </button>
+            `).join('');
+
+            // Các lớp bánh từ trên xuống dưới
+            document.getElementById('spotlight-layers-list').innerHTML = pastry.layers.map((layer, idx) => `
+                <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full text-[11px] font-bold text-white shrink-0 flex items-center justify-center mt-0.5" style="background-color: ${layer.color}; border: 1px solid rgba(0,0,0,0.12);">
+                        ${idx + 1}
+                    </span>
+                    <div>
+                        <span class="font-semibold text-pastry-ink">${layer.name}</span>
+                        <span class="block text-xs text-pastry-muted">${layer.detail}</span>
+                    </div>
+                </li>
+            `).join('');
+
+            // Gợi ý đồ uống đi kèm
+            document.getElementById('spotlight-pairing-list').innerHTML = pastry.pairings.map(dr => `
+                <div>
+                    <div class="font-semibold text-pastry-ink">${dr.name}</div>
+                    <div class="text-xs text-pastry-muted">${dr.reason}</div>
+                </div>
+            `).join('');
+
+            updateSpotlightPriceAndQty();
+        }
+
+        function changeSpotlightQty(delta) {
+            spotlightQty = Math.max(1, Math.min(20, spotlightQty + delta));
+            updateSpotlightPriceAndQty();
+        }
+
+        function updateSpotlightPriceAndQty() {
+            const pastry = getActivePastry();
+            document.getElementById('spotlight-qty-value').textContent = spotlightQty;
+            const total = (pastry.price * spotlightQty) + BOX_FEES[selectedBoxSize].fee;
+            document.getElementById('hero-price').textContent = formatVND(total);
+
+            document.querySelectorAll('.box-size-btn').forEach(btn => {
+                const active = btn.dataset.box === selectedBoxSize;
+                btn.style.backgroundColor = active ? 'var(--p-primary)' : 'var(--p-card-bg)';
+                btn.style.color = active ? '#FFFFFF' : 'var(--p-ink)';
+                btn.style.borderColor = active ? 'var(--p-primary)' : 'var(--p-border)';
+            });
+        }
+
+        // Render lưới 6 loại bánh với ảnh chụp đời thật
+        function renderCollectionGrid() {
+            const grid = document.getElementById('pastry-collection-grid');
+            grid.innerHTML = PASTRIES.map(p => {
+                const isSelected = p.id === activePastryId;
+                return `
+                    <article onclick="applyPastryTheme('${p.id}', true)" class="cursor-pointer rounded-3xl overflow-hidden border editorial-shadow flex flex-col justify-between theme-smooth group ${
+                        isSelected ? 'ring-2' : 'hover:-translate-y-1'
+                    }" style="
+                        background-color: var(--p-card-bg);
+                        border-color: ${isSelected ? p.theme.primary : 'var(--p-border)'};
+                        --tw-ring-color: ${p.theme.primary};
+                    ">
+                        <div>
+                            <div class="h-52 w-full overflow-hidden relative" style="background-color: ${p.theme.surface};">
+                                <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500" onerror="handleImageFallback(this, 'card')">
+                                <div class="hidden absolute inset-0 items-end p-4 text-white" style="background: linear-gradient(145deg, ${p.theme.primary}, ${p.theme.secondary});">
+                                    <span class="font-serif text-lg font-bold">${p.name}</span>
+                                </div>
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-pastry-ink">
+                                    ${p.origin}
+                                </span>
+                                ${isSelected ? `
+                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold text-white" style="background-color: ${p.theme.primary};">
+                                        Đang bật màu
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <div class="p-5 sm:p-6 pb-3">
+                                <h3 class="font-serif font-bold text-2xl text-pastry-ink mb-1.5">
+                                    ${p.name}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-pastry-muted leading-relaxed line-clamp-2 mb-4">
+                                    ${p.description}
+                                </p>
+
+                                <div class="flex items-center gap-1.5">
+                                    ${p.palette.map(c => `
+                                        <span class="w-4 h-4 rounded-full border border-black/15" style="background-color: ${c.hex};" title="${c.label}: ${c.hex}"></span>
+                                    `).join('')}
+                                    <span class="text-[11px] text-pastry-muted ml-1">Tông màu bánh</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t flex items-center justify-between gap-2 theme-smooth" style="border-color: var(--p-border);">
+                            <span class="font-serif font-bold text-xl text-pastry-ink">
+                                ${formatVND(p.price)}
+                            </span>
+                            <button type="button" onclick="event.stopPropagation(); addPastryToCart('${p.id}', 1)" class="px-4 py-2.5 rounded-xl text-white text-xs font-semibold hover:opacity-95 theme-smooth" style="background-color: ${p.theme.primary};">
+                                + Thêm vào hộp
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Render khu vực Cấu Tạo Chi Tiết, Bảng Mã HEX & Đồ Uống
+        function renderAnatomySection(pastry) {
+            document.getElementById('anatomy-pastry-name').textContent = pastry.name;
+
+            document.getElementById('anatomy-layers-list').innerHTML = pastry.layers.map((layer, idx) => `
+                <div class="p-4 rounded-2xl border flex items-start gap-3.5 theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                    <span class="w-7 h-7 rounded-lg text-xs font-bold text-white shrink-0 flex items-center justify-center mt-0.5 border border-black/10" style="background-color: ${layer.color};">
+                        ${idx + 1}
+                    </span>
+                    <div>
+                        <h4 class="font-semibold text-sm text-pastry-ink">${layer.name}</h4>
+                        <p class="text-xs text-pastry-muted mt-0.5 leading-relaxed">${layer.detail}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('anatomy-hex-grid').innerHTML = pastry.palette.map(item => `
+                <button type="button" onclick="copyHex('${item.hex}')" class="p-3 rounded-2xl border text-left hover:-translate-y-0.5 transition-transform theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                    <div class="w-full h-10 rounded-xl mb-2 border border-black/10" style="background-color: ${item.hex};"></div>
+                    <div class="text-xs font-semibold text-pastry-ink truncate">${item.label}</div>
+                    <div class="text-xs font-mono text-pastry-muted flex items-center justify-between mt-0.5">
+                        <span>${item.hex}</span>
+                        <i class="fa-regular fa-copy text-[10px]"></i>
+                    </div>
+                </button>
+            `).join('');
+
+            document.getElementById('pairing-drinks-list').innerHTML = pastry.pairings.map(dr => `
+                <div class="p-4 rounded-2xl border theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                    <div class="font-semibold text-sm text-pastry-ink">${dr.name}</div>
+                    <p class="text-xs text-pastry-muted mt-1 leading-relaxed">${dr.reason}</p>
+                </div>
+            `).join('');
+        }
+
+        function copyHex(hex) {
+            const tempInput = document.createElement('input');
+            tempInput.value = hex;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Đã sao chép mã màu ${hex}`);
+        }
+
+        // Quản lý Hộp Bánh (Cart Drawer)
+        function addActivePastryToCart() {
+            addPastryToCart(activePastryId, spotlightQty);
+            spotlightQty = 1;
+            updateSpotlightPriceAndQty();
+            toggleCart(true);
+        }
+
+        function addPastryToCart(pastryId, qty = 1) {
+            const pastry = PASTRIES.find(p => p.id === pastryId);
+            if (!pastry) return;
+
+            const existing = cart.find(c => c.id === pastry.id);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({
+                    id: pastry.id,
+                    name: pastry.name,
+                    price: pastry.price,
+                    qty: qty,
+                    image: pastry.image,
+                    fallbackImage: pastry.fallbackImage,
+                    color: pastry.palette[0].hex
+                });
+            }
+
+            updateCartUI();
+            showToast(`Đã thêm ${qty} × ${pastry.name} vào hộp bánh`);
+        }
+
+        function changeCartQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function selectBoxSize(sizeKey) {
+            selectedBoxSize = sizeKey;
+            updateSpotlightPriceAndQty();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const itemsSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const boxFee = cart.length > 0 ? BOX_FEES[selectedBoxSize].fee : 0;
+            const grandTotal = itemsSubtotal + boxFee;
+
+            document.getElementById('header-cart-count').textContent = totalQty;
+            document.getElementById('cart-summary-sub').textContent =
+                `${totalQty} phần bánh • ${BOX_FEES[selectedBoxSize].label}`;
+            document.getElementById('cart-items-subtotal').textContent = formatVND(itemsSubtotal);
+            document.getElementById('cart-box-fee').textContent = formatVND(boxFee);
+            document.getElementById('cart-grand-total').textContent = formatVND(grandTotal);
+            document.getElementById('cart-checkout-btn').disabled = cart.length === 0;
+
+            document.querySelectorAll('.box-size-btn').forEach(btn => {
+                const active = btn.dataset.box === selectedBoxSize;
+                btn.style.backgroundColor = active ? 'var(--p-primary)' : 'var(--p-card-bg)';
+                btn.style.color = active ? '#FFFFFF' : 'var(--p-ink)';
+                btn.style.borderColor = active ? 'var(--p-primary)' : 'var(--p-border)';
+            });
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <p class="font-serif font-bold text-xl text-pastry-ink mb-1">Hộp bánh đang trống</p>
+                        <p class="text-xs text-pastry-muted max-w-xs">
+                            Chọn loại bánh bạn yêu thích để thêm vào hộp và đặt nhận/giao trong ngày.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl border flex items-center gap-3.5 theme-smooth" style="background-color: var(--p-card-bg); border-color: var(--p-border);">
+                    <div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-black/10" style="background-color: ${item.color};">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-semibold text-sm text-pastry-ink truncate">${item.name}</div>
+                        <div class="text-xs text-pastry-muted mt-0.5">${formatVND(item.price * item.qty)}</div>
+                        <div class="flex items-center gap-1.5 mt-2">
+                            <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-md border text-xs font-bold hover:bg-black/5" style="border-color: var(--p-border);">−</button>
+                            <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+                            <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-md border text-xs font-bold hover:bg-black/5" style="border-color: var(--p-border);">+</button>
+                            <button type="button" onclick="removeCartItem(${idx})" aria-label="Xóa món" class="ml-auto text-xs text-pastry-muted hover:text-pastry-ink px-1.5">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function openOrderModal() {
+            if (cart.length === 0) return;
+            const itemsSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const boxFee = BOX_FEES[selectedBoxSize].fee;
+            document.getElementById('ord-total-display').textContent = formatVND(itemsSubtotal + boxFee);
+
+            document.getElementById('order-form-view').classList.remove('hidden');
+            document.getElementById('order-success-view').classList.add('hidden');
+
+            toggleCart(false);
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitPastryOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('ord-name').value.trim();
+            const address = document.getElementById('ord-address').value.trim();
+            const slot = document.getElementById('cart-pickup-slot').value;
+            const note = document.getElementById('cart-note-input').value.trim();
+            const orderCode = 'MS' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('confirmed-order-code').textContent = orderCode;
+            document.getElementById('confirmed-order-desc').textContent =
+                `Cảm ơn ${name}. Hộp bánh (${BOX_FEES[selectedBoxSize].label}) sẽ được chuẩn bị cho khung giờ "${slot}" tới ${address}${note ? ` — Ghi chú: ${note}` : ''}.`;
+
+            cart = [];
+            document.getElementById('cart-note-input').value = '';
+            updateCartUI();
+
+            document.getElementById('order-form-view').classList.add('hidden');
+            document.getElementById('order-success-view').classList.remove('hidden');
+        }
+
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('inq-name').value.trim();
+            const pastryName = document.getElementById('inq-pastry').value;
+            const slot = document.getElementById('inq-slot').value;
+            document.getElementById('inquiry-form').reset();
+            showToast(`Đã ghi nhận giữ bánh "${pastryName}" (${slot}) cho ${name}`);
+        }
+
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const el = document.createElement('div');
+            el.className = 'px-4 py-3 rounded-xl text-white text-xs sm:text-sm font-medium shadow-xl border border-white/15 pointer-events-auto transition-all duration-300';
+            el.style.backgroundColor = 'var(--p-primary)';
+            el.textContent = message;
+            box.appendChild(el);
+
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(8px)';
+                setTimeout(() => el.remove(), 280);
+            }, 2400);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            applyPastryTheme('tiramisu', false);
+        });
+    </script>
+</body>
+</html>
